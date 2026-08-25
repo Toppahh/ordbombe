@@ -136,7 +136,7 @@ function render() {
   if (room.prompt && room.prompt.extra) $('#extra').textContent = '☠ skal også have ' + room.prompt.extra.toUpperCase();
   $('#bomb').classList.toggle('red', room.stage === 'red');
   $('#bomb').classList.toggle('skull', room.stage === 'skull');
-  $('#pointer').classList.toggle('live', room.phase === 'playing' && room.stage !== 'boom');
+  $('#pointer').classList.toggle('aiming', room.phase === 'playing' && room.stage !== 'boom');
 
   const input = $('#word');
   input.disabled = !myTurn;
@@ -191,8 +191,11 @@ function renderSeats() {
     $('#seats').append(node);
   }
 
+  // Pull the circle in far enough that the hearts and the name under the lowest
+  // avatar still land inside the board instead of being clipped by its edge.
   const ring = $('#ring').getBoundingClientRect();
-  const radiusX = ring.width * 0.385, radiusY = ring.height * 0.355;
+  const radiusX = Math.min(ring.width * 0.385, ring.width / 2 - 50);
+  const radiusY = Math.min(ring.height * 0.355, ring.height / 2 - 52);
   wanted.forEach((id, index) => {
     const player = byId.get(id), node = seats.get(id);
     if (!player || !node) return;
@@ -203,12 +206,16 @@ function renderSeats() {
     node.classList.toggle('out', !player.alive && !player.waiting);
     node.classList.toggle('waiting', !!player.waiting);
     node.classList.toggle('you', player.id === myId);
+    node.classList.toggle('below', Math.sin(angle) > 0.15);   // pops open away from the middle
     node.querySelector('.initials').textContent = initials(player.name);
     node.querySelector('.seat-name').textContent = player.name + (player.id === myId ? ' (dig)' : '');
     node.querySelector('.hearts').innerHTML = hearts(player);
     if (player.id === room.turnId) {
-      const degrees = angle * 180 / Math.PI + 90;
-      $('#pointer').style.rotate = nearestTurn($('#pointer').style.rotate, degrees) + 'deg';
+      // The seats sit on an ellipse, so the way to a seat is not the angle used to
+      // place it — point along the real bearing or the arrow lands beside people.
+      const bearing = Math.atan2(Math.sin(angle) * radiusY, Math.cos(angle) * radiusX) * 180 / Math.PI;
+      $('#pointer').style.setProperty('--reach', Math.round(Math.min(radiusX, radiusY) * 0.66) + 'px');
+      $('#pointer').style.rotate = nearestTurn($('#pointer').style.rotate, bearing + 90) + 'deg';
     }
   });
 }
@@ -273,6 +280,7 @@ function frame() {
   $('#burn').style.strokeDashoffset = CIRCLE * (1 - share);
   $('#tick').textContent = (left / 1000).toFixed(1);
   $('#bomb').classList.toggle('hot', left < 4000);
+  $('#tick').classList.toggle('urgent', left < 4000);
   if (left < 5000) tickSound(Math.ceil(left / 1000));
 }
 const countdownNumber = () => String(Math.max(1, Math.ceil((room.startAt - (Date.now() + skew)) / 1000)));
