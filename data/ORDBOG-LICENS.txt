@@ -1,0 +1,15 @@
+Den danske ordliste i denne mappe stammer fra Stavekontrolden (version 2.9.101),
+udgivet af Foreningen for frit tilgængelige sprogværktøjer.
+
+  Website: http://www.stavekontrolden.dk
+  Kilde:   https://github.com/LibreOffice/dictionaries/tree/master/da_DK
+
+Stavekontrolden er udgivet under en tri-licens: GPL 2.0 / LGPL 2.1 / MPL 1.1.
+Se de fulde licenser her:
+  https://www.gnu.org/licenses/gpl-2.0.html
+  https://www.gnu.org/licenses/lgpl-2.1.html
+  https://www.mozilla.org/en-US/MPL/1.1/
+
+Filerne da_DK.aff og da_DK.dic er uændrede kopier af originalen.
+words.txt.gz og prompts.json er afledte værker, fremstillet af scripts/build-dictionary.js,
+og er dækket af den samme tri-licens.

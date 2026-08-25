@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ordbombe — skriv dig ud af eksplosionen</title>
+  <meta name="description" content="Skriv et dansk ord med de rigtige bogstaver, før bomben springer. 2-12 spillere, 642.000 danske ord.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💣</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="shell">
+  <header>
+    <a class="brand" href="/">ORD<span>BOMBE</span></a>
+    <p>skriv dig ud af eksplosionen</p>
+  </header>
+
+  <section id="landing" class="landing">
+    <div class="intro">
+      <p class="eyebrow">02–12 SPILLERE · 642.000 DANSKE ORD</p>
+      <h1>Tre bogstaver.<br><i>Én brændende lunte.</i></h1>
+      <p class="lede">Bomben går rundt i kredsen. Når den lander hos dig, skal du skrive et rigtigt dansk ord, der indeholder bogstaverne — før lunten brænder ud. Hver gang nogen svarer, bliver lunten kortere. Sidste spiller med liv tilbage vinder.</p>
+      <ul class="rules">
+        <li><b>ORD</b> → f.eks. <i>ordbog</i>, <i>bordet</i>, <i>fjordene</i></li>
+        <li>Ordet skal stå i den danske ordbog</li>
+        <li>Samme ord kan kun bruges én gang pr. runde</li>
+        <li>Under 6 sekunder kommer <b>dødsbomben</b>: ét ekstra bogstav</li>
+      </ul>
+    </div>
+    <div class="join-card">
+      <label>Dit navn<input id="name" maxlength="14" placeholder="f.eks. Maja" autocomplete="nickname"></label>
+      <button id="create" class="primary">Opret et spil <b>→</b></button>
+      <div class="or">eller hop ind hos en ven</div>
+      <div class="join-row"><input id="code" maxlength="4" placeholder="RUMKODE" autocomplete="off" spellcheck="false"><button id="join">Kom ind</button></div>
+      <p id="error" class="error"></p>
+    </div>
+  </section>
+
+  <section id="game" hidden>
+    <div class="game-top">
+      <div>
+        <p class="eyebrow">RUM <span id="room-code"></span></p>
+        <h2 id="status">Venter på spillere</h2>
+      </div>
+      <button id="sound" class="sound" title="Lyd til og fra">🔊</button>
+    </div>
+
+    <div class="play">
+      <div class="arena-side">
+        <div class="ring-wrap">
+          <div id="ring" class="ring">
+            <div id="pointer" class="pointer"><span></span></div>
+            <div id="bomb" class="bomb">
+              <svg class="fuse" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="track" cx="60" cy="60" r="54"></circle>
+                <circle id="burn" class="burn" cx="60" cy="60" r="54"></circle>
+              </svg>
+              <div class="face">
+                <div id="prompt" class="prompt">💣</div>
+                <div id="extra" class="extra" hidden></div>
+              </div>
+              <div id="tick" class="tick"></div>
+            </div>
+            <div id="live" class="live"></div>
+            <div id="seats"></div>
+            <div id="flash" class="flash"></div>
+          </div>
+          <p id="hint" class="hint"></p>
+        </div>
+
+        <form id="answer" class="answer" autocomplete="off">
+          <input id="word" placeholder="Venter…" maxlength="40" spellcheck="false" autocapitalize="off" autocomplete="off" disabled>
+          <button type="submit" id="send">Send <b>↵</b></button>
+        </form>
+        <div id="admin" class="admin" hidden>
+          <span class="eyebrow">ADMIN · LÆNGSTE ORD DER VIRKER</span>
+          <button type="button" id="cheat" disabled>venter på bogstaver…</button>
+        </div>
+      </div>
+
+      <aside class="side">
+        <section>
+          <p class="eyebrow">RUNDEN</p>
+          <div id="scores" class="scores"></div>
+        </section>
+        <section class="log-box">
+          <p class="eyebrow">BRUGTE ORD · <span id="used-count">0</span></p>
+          <div id="log" class="log"></div>
+        </section>
+        <section class="controls">
+          <div id="lives-row" class="lives-row" hidden>
+            <span class="eyebrow">LIV</span>
+            <div class="pills"><button data-lives="2">2</button><button data-lives="3">3</button><button data-lives="4">4</button></div>
+          </div>
+          <button id="start" class="primary" hidden>Start runden <b>→</b></button>
+          <p id="host-note"></p>
+          <button id="copy" class="share">Kopiér invitationslink</button>
+          <button id="admin-unlock" class="share quiet">Admin</button>
+        </section>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<template id="seat-template">
+  <div class="seat">
+    <div class="avatar"><span class="initials"></span></div>
+    <div class="hearts"></div>
+    <div class="seat-name"></div>
+  </div>
+</template>
+<template id="score-template">
+  <div class="score-row"><span class="dot"></span><span class="score-name"></span><b class="score-words">0</b></div>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>

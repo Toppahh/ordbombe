@@ -1,0 +1,11 @@
+{
+  "name": "ordbombe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Word Bomb på dansk — skriv et dansk ord med de rigtige bogstaver, før bomben springer.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "build:dict": "node scripts/build-dictionary.js"
+  }
+}

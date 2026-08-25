@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ordbombe
+    runtime: node
+    plan: free
+    buildCommand: "echo ingen afhængigheder at installere"
+    startCommand: "node server.js"
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ADMIN_CODE          # sættes i Render-dashboardet, ikke i repoet
+        sync: false
